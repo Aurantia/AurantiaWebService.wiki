@@ -27,8 +27,15 @@ O comando acima fará com que todas as depedências necessárias para o projeto 
 O próximo passo é configurar o ambiente virtual, para ele adicionar as variáveis que o nosso projeto precisa para ser executado. Para tal, vamos editar o arquivo **postactivate**. Este arquivo fica no seguinte diretório: $VIRTUAL_ENV/bin/postactivate. Com o arquivo aberto, adicione as seguintes linhas:
 ```sh
 export APP_SETTINGS="settings.DevelopmentConfig"
+export DATABASE_URL="your-database-url"
 ```
 Na primeira linha definimos o tipo de configuração que queremos para quando o servidor local for executado(essa configuração está presente no arquivo **settings.py**). E na segunda linha definimos a url do banco de dados postgres.
+Antes de subir o servidor, vamos criar as tabelas no nosso banco de dados, ou seja, iniciá-lo. Execute os seguintes comandos:
+```sh
+$ python manage.py db init
+$ python manage.py db migrate
+$ python manage.py db upgrade
+```
 Por fim, é preciso apenas executar o comando:
 ```sh
 $ python manage.py runserver
